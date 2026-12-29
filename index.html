@@ -4,6 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>FinTracker - Quản Lý Tài Chính Cá Nhân</title>
+  <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" href="https://cdn-icons-png.flaticon.com/512/10149/10149458.png">
   <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/10149/10149458.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -12,7 +13,12 @@
   <meta name="theme-color" content="#4f46e5">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html, body { width: 100%; height: 100%; overflow: hidden; background-color: #f8fafc; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: #f8fafc;
+    }
     iframe {
       width: 100%;
       height: 100%;
@@ -23,9 +29,19 @@
 </head>
 <body>
   <iframe
-    src="https://script.google.com/macros/s/AKfycbxTeVnE1sjo7eVdb3NKs_JSavD2b9_bLb_d4Er2IG1BrpGgCCGS2-ewCInoR06nOQ54/exec"
+    src="DAN_LINK_WEB_APP_CUA_CAU_VAO_DAY"
     allow="camera; microphone; clipboard-read; clipboard-write"
     allowfullscreen>
   </iframe>
+
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(err => {
+          console.log('ServiceWorker registration failed:', err);
+        });
+      });
+    }
+  </script>
 </body>
 </html>
